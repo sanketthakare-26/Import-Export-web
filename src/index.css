@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: Inter, 'Noto Sans Devanagari', system-ui, sans-serif;
+    background-color: #FAFAF5;
+    color: #15271e;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: #E5B54A;
+    color: #174D32;
+  }
+
+  :focus-visible {
+    outline: 2px solid #E5B54A;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply btn bg-forest-800 px-6 py-3 text-sm text-white shadow-soft hover:bg-forest-700 hover:shadow-card;
+  }
+
+  .btn-gold {
+    @apply btn bg-gold-300 px-6 py-3 text-sm font-bold text-forest-950 shadow-soft hover:bg-gold-400 hover:shadow-card;
+  }
+
+  .btn-outline {
+    @apply btn border border-forest-800/25 bg-white/80 px-6 py-3 text-sm text-forest-800 hover:border-forest-800 hover:bg-white;
+  }
+
+  .btn-ghost {
+    @apply btn px-4 py-2 text-sm text-forest-800 hover:bg-forest-50;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-forest-800/15 bg-white px-4 py-3 text-sm text-ink placeholder:text-muted/70 transition focus:border-forest-400 focus:outline-none focus:ring-4 focus:ring-forest-100;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold;
+  }
+
+  .card-surface {
+    @apply rounded-3xl border border-forest-800/8 bg-white shadow-card;
+  }
+
+  .section-pad {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f3ed;
+}
+::-webkit-scrollbar-thumb {
+  background: #a8d2b8;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4C9B63;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
