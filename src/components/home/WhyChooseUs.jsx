@@ -27,9 +27,9 @@ export default function WhyChooseUs() {
           return (
             <div
               key={key}
-              className="group relative overflow-hidden rounded-3xl border border-forest-800/8 bg-white p-7 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-forest-200 hover:shadow-card"
+              className="group relative overflow-hidden rounded-3xl border border-forest-800/10 bg-white p-7 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-forest-200 hover:shadow-card"
             >
-              <span className="absolute right-5 top-4 font-display text-4xl font-extrabold text-forest-50">
+              <span className="absolute right-5 top-4 font-display text-4xl font-semibold text-forest-50">
                 0{index + 1}
               </span>
               <span className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-forest-800 text-gold-300 shadow-soft transition-transform duration-300 group-hover:scale-105">

@@ -27,7 +27,7 @@ export default function HowItWorks() {
                 <div className="relative z-10 flex h-[72px] w-[72px] items-center justify-center rounded-full border-4 border-[#F3F6F0] bg-forest-800 text-gold-300 shadow-card">
                   <Icon className="h-7 w-7" strokeWidth={1.9} />
                 </div>
-                <span className="mt-4 rounded-full bg-gold-100 px-3 py-1 text-xs font-extrabold text-forest-800">
+                <span className="mt-4 rounded-full bg-gold-100 px-3 py-1 text-xs font-semibold text-forest-800">
                   0{index + 1}
                 </span>
                 <h3 className="mt-4 font-display text-lg font-bold text-forest-900">

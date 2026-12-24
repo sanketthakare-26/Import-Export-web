@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Award, ShieldCheck, Sprout } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { useLanguage } from '../../i18n/LanguageContext'
 import Container from '../ui/Container'
 
@@ -14,64 +14,54 @@ export default function Hero() {
         aria-hidden="true"
         className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
       />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-forest-950/95 via-forest-950/80 to-forest-900/45" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-forest-950/70 via-transparent to-forest-950/25" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-forest-950/95 via-forest-950/75 to-forest-900/35" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-forest-950/65 via-transparent to-forest-950/15" />
 
       <Container className="relative py-20 sm:py-28 lg:py-36">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="animate-fadeUp lg:col-span-7">
-            <span className="inline-flex items-center gap-2 rounded-full border border-gold-300/40 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-gold-300 backdrop-blur-sm">
-              <Sprout className="h-3.5 w-3.5" /> {t('hero.eyebrow')}
-            </span>
+            <span className="eyebrow eyebrow-light">{t('hero.eyebrow')}</span>
 
-            <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.12] text-white sm:text-5xl lg:text-[3.75rem]">
+            <h1 className="mt-7 font-display text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-white sm:text-5xl lg:text-[4rem]">
               {t('hero.headline')}
             </h1>
 
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-white/95 sm:text-lg">
               {t('hero.subheading')}
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-3.5">
+            <div className="mt-9 flex flex-wrap items-center gap-3">
               <Link to="/products" className="btn-gold px-7 py-3.5 text-sm sm:text-base">
                 {t('hero.exploreProducts')} <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/register?role=exporter"
-                className="btn border border-white/35 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20 sm:text-base"
+                className="btn border border-white/40 px-7 py-3.5 text-sm font-semibold text-white hover:bg-white hover:text-forest-900 sm:text-base"
               >
                 {t('hero.becomeExporter')}
               </Link>
             </div>
 
-            <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 text-xs font-medium text-white/70">
-              <span className="inline-flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-gold-300" /> {t('product.verifiedSupplier')}
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <Award className="h-4 w-4 text-gold-300" /> {t('hero.statLabel')}
-              </span>
+            <div className="mt-11 flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-white/25 pt-6 text-xs font-semibold uppercase tracking-[0.08em] text-white/90">
+              <span>{t('product.verifiedSupplier')}</span>
+              <span>{t('hero.statLabel')}</span>
             </div>
           </div>
 
           <div className="hidden lg:col-span-5 lg:block">
-            <div className="animate-float rounded-3xl border border-white/20 bg-white/10 p-6 backdrop-blur-md">
-              <div className="rounded-2xl bg-white/95 p-6 text-forest-900 shadow-card">
-                <div className="flex items-center justify-between">
-                  <span className="badge bg-forest-50 text-forest-700">
-                    <Sprout className="h-3.5 w-3.5" /> {t('common.demoBadge')}
-                  </span>
-                  <span className="text-2xl font-extrabold text-gold-400">{t('hero.statValue')}</span>
-                </div>
-                <h2 className="mt-5 font-display text-xl font-extrabold leading-snug">{t('hero.cardTitle')}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{t('hero.cardSubtitle')}</p>
-                <div className="mt-5 grid grid-cols-3 gap-2 border-t border-forest-800/10 pt-4 text-center">
-                  {['1006', '0713', '0910'].map((hs) => (
-                    <div key={hs} className="rounded-xl bg-forest-50 py-2.5">
-                      <p className="text-xs font-bold text-forest-800">HS {hs}</p>
-                    </div>
-                  ))}
-                </div>
+            <div className="border-t-2 border-gold-300 bg-cream p-7 text-forest-900 shadow-card-hover">
+              <div className="flex items-center justify-between">
+                <span className="badge bg-forest-50 text-forest-700">{t('common.demoBadge')}</span>
+                <span className="price-figure font-display text-3xl font-semibold text-gold-500">{t('hero.statValue')}</span>
+              </div>
+              <h2 className="mt-6 font-display text-2xl font-semibold leading-snug">{t('hero.cardTitle')}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{t('hero.cardSubtitle')}</p>
+              <div className="mt-6 grid grid-cols-3 gap-2 border-t border-forest-900/10 pt-4 text-center">
+                {['1006', '0713', '0910'].map((hs) => (
+                  <div key={hs} className="rounded-md bg-forest-50 py-2.5">
+                    <p className="text-[11px] font-bold tracking-[0.06em] text-forest-800">HS {hs}</p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>

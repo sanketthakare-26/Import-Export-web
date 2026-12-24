@@ -31,6 +31,8 @@ npm run build
 - **Demo workspace** — registered exporters can add, edit, and delete product listings and review submitted enquiries; buyers can send enquiries. Demo state is stored in `localStorage` (`gat.users`, `gat.session`, `gat.customProducts`, `gat.enquiries`).
 - **Three-language UI** — complete English, Hindi, and Marathi translations for navigation, headings, buttons, labels, product content, form validation, and messages. Selected language is persisted in `localStorage` (`gat.language`).
 - **Local photography** — all product and editorial images are saved under `public/images/`, with a unique photograph per product.
+- **Indian Rupee pricing** — all sample commodity prices, catalogue filters, enquiry target prices, and dashboard listings use INR (₹) with Indian digit grouping (`en-IN`). Sample prices are derived from USD reference values with an indicative demo conversion of `1 USD ≈ ₹85` (`USD_TO_INR` in `src/data/products.js`).
+- **Editorial typography** — Fraunces (display serif) paired with DM Sans (UI/body), with Tiro Devanagari Hindi and Noto Sans Devanagari for Hindi and Marathi.
 
 ## Structure
 

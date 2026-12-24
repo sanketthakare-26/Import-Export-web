@@ -90,10 +90,10 @@ export default function ProductsPage() {
     <>
       <section className="bg-forest-900 py-12 text-white sm:py-16">
         <Container>
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-gold-300">
+          <span className="eyebrow eyebrow-light">
             {t('catalogue.eyebrow')}
           </span>
-          <h1 className="mt-4 font-display text-3xl font-extrabold sm:text-4xl lg:text-5xl">
+          <h1 className="mt-4 font-display text-3xl font-semibold sm:text-4xl lg:text-5xl">
             {t('catalogue.title')}
           </h1>
           <p className="mt-3 max-w-2xl text-sm text-white/75 sm:text-base">{t('catalogue.subtitle')}</p>

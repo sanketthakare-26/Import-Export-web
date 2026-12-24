@@ -27,20 +27,21 @@ export default {
           500: '#bf8521',
         },
         ink: '#15271e',
-        muted: '#5d7065',
+        muted: '#43584c',
       },
       fontFamily: {
-        display: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'system-ui', 'sans-serif'],
-        sans: ['Inter', '"Noto Sans Devanagari"', 'system-ui', 'sans-serif'],
+        display: ['Fraunces', '"Tiro Devanagari Hindi"', '"Noto Sans Devanagari"', 'Georgia', 'serif'],
+        sans: ['"DM Sans"', '"Noto Sans Devanagari"', '"Segoe UI"', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        card: '0 8px 30px -12px rgba(23, 77, 50, 0.14)',
-        'card-hover': '0 20px 45px -16px rgba(23, 77, 50, 0.22)',
-        soft: '0 4px 20px -6px rgba(21, 39, 30, 0.08)',
+        card: '0 4px 18px -10px rgba(16, 56, 36, 0.14)',
+        'card-hover': '0 12px 30px -14px rgba(16, 56, 36, 0.2)',
+        soft: '0 2px 10px -4px rgba(21, 39, 30, 0.07)',
       },
       borderRadius: {
-        '2xl': '1.25rem',
-        '3xl': '1.75rem',
+        xl: '0.65rem',
+        '2xl': '0.9rem',
+        '3xl': '1.15rem',
       },
       keyframes: {
         fadeUp: {

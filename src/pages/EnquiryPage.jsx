@@ -28,7 +28,7 @@ export default function EnquiryPage() {
         <span className="flex h-16 w-16 items-center justify-center rounded-3xl bg-forest-800 text-gold-300 shadow-card">
           <Lock className="h-7 w-7" />
         </span>
-        <h1 className="mt-6 font-display text-2xl font-extrabold text-forest-900 sm:text-3xl">
+        <h1 className="mt-6 font-display text-2xl font-semibold text-forest-900 sm:text-3xl">
           {t('enquiry.loginRequiredTitle')}
         </h1>
         <p className="mt-3 max-w-md text-sm text-muted">{t('enquiry.loginRequiredMessage')}</p>
@@ -86,11 +86,11 @@ export default function EnquiryPage() {
 
       <div className="mt-6 grid gap-8 lg:grid-cols-12">
         <div className="lg:col-span-8">
-          <div className="rounded-3xl border border-forest-800/8 bg-white p-7 shadow-card sm:p-9">
+          <div className="rounded-3xl border border-forest-800/10 bg-white p-7 shadow-card sm:p-9">
             {sent ? (
               <div className="py-8 text-center">
                 <CheckCircle2 className="mx-auto h-14 w-14 text-forest-600" />
-                <h1 className="mt-5 font-display text-2xl font-extrabold text-forest-900">
+                <h1 className="mt-5 font-display text-2xl font-semibold text-forest-900">
                   {t('enquiry.successTitle')}
                 </h1>
                 <p className="mx-auto mt-3 max-w-lg text-sm text-muted">{t('enquiry.successMessage')}</p>
@@ -106,7 +106,7 @@ export default function EnquiryPage() {
             ) : (
               <>
                 <span className="badge bg-forest-50 text-forest-700">{t('common.demoBadge')}</span>
-                <h1 className="mt-4 font-display text-2xl font-extrabold text-forest-900 sm:text-3xl">
+                <h1 className="mt-4 font-display text-2xl font-semibold text-forest-900 sm:text-3xl">
                   {t('enquiry.title')}
                 </h1>
                 <p className="mt-2 text-sm text-muted">{t('enquiry.subtitle')}</p>
@@ -182,7 +182,7 @@ export default function EnquiryPage() {
         </div>
 
         <aside className="lg:col-span-4">
-          <div className="overflow-hidden rounded-3xl border border-forest-800/8 bg-white shadow-soft lg:sticky lg:top-24">
+          <div className="overflow-hidden rounded-3xl border border-forest-800/10 bg-white shadow-soft lg:sticky lg:top-24">
             <img
               src={product.image}
               alt={product.name[language] || product.name.en}
@@ -195,11 +195,11 @@ export default function EnquiryPage() {
               <h2 className="mt-1 font-display text-lg font-bold text-forest-900">
                 {product.name[language] || product.name.en}
               </h2>
-              <p className="mt-3 text-xl font-extrabold text-forest-900">
+              <p className="price-figure mt-3 font-sans text-xl font-bold text-forest-900">
                 {formatPrice(product.price, product.currency || 'INR')}
                 <span className="ml-1 text-xs font-normal text-muted">/ MT</span>
               </p>
-              <div className="mt-4 space-y-2 border-t border-forest-800/8 pt-4 text-xs text-muted">
+              <div className="mt-4 space-y-2 border-t border-forest-800/10 pt-4 text-xs text-muted">
                 <p>{t('product.availableQuantity')}: <strong className="text-ink">{product.quantity} MT</strong></p>
                 <p>{t('product.exporter')}: <strong className="text-ink">{product.exporter?.name}</strong></p>
               </div>

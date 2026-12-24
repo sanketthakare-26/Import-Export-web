@@ -38,7 +38,7 @@ export default function DashboardPage() {
         <span className="flex h-16 w-16 items-center justify-center rounded-3xl bg-forest-800 text-gold-300 shadow-card">
           <Lock className="h-7 w-7" />
         </span>
-        <h1 className="mt-6 font-display text-2xl font-extrabold text-forest-900 sm:text-3xl">
+        <h1 className="mt-6 font-display text-2xl font-semibold text-forest-900 sm:text-3xl">
           {t('enquiry.loginRequiredTitle')}
         </h1>
         <p className="mt-3 max-w-md text-sm text-muted">{t('enquiry.loginRequiredMessage')}</p>
@@ -134,10 +134,10 @@ export default function DashboardPage() {
     <>
       <section className="bg-forest-900 py-12 text-white sm:py-14">
         <Container>
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-gold-300">
+          <span className="eyebrow eyebrow-light">
             {t('dashboard.eyebrow')}
           </span>
-          <h1 className="mt-4 font-display text-3xl font-extrabold sm:text-4xl">{t('dashboard.title')}</h1>
+          <h1 className="mt-4 font-display text-3xl font-semibold sm:text-4xl">{t('dashboard.title')}</h1>
           <p className="mt-2 text-sm text-white/75">{t('dashboard.subtitle')}</p>
         </Container>
       </section>
@@ -181,7 +181,7 @@ export default function DashboardPage() {
 
         {tab === 'listings' ? (
           !canManage ? (
-            <div className="mt-8 rounded-3xl border border-forest-800/8 bg-white p-8 text-center shadow-soft">
+            <div className="mt-8 rounded-3xl border border-forest-800/10 bg-white p-8 text-center shadow-soft">
               <PackagePlus className="mx-auto h-10 w-10 text-forest-500" />
               <p className="mt-4 text-sm font-semibold text-forest-900">{t('dashboard.roleNote')}</p>
               <Link to="/register?role=exporter" className="btn-primary mt-5">
@@ -189,7 +189,7 @@ export default function DashboardPage() {
               </Link>
             </div>
           ) : formOpen ? (
-            <div className="mt-8 max-w-3xl rounded-3xl border border-forest-800/8 bg-white p-7 shadow-card sm:p-9">
+            <div className="mt-8 max-w-3xl rounded-3xl border border-forest-800/10 bg-white p-7 shadow-card sm:p-9">
               <h2 className="font-display text-xl font-bold text-forest-900">
                 {editingId ? t('dashboard.editListing') : t('dashboard.addListing')}
               </h2>
@@ -299,7 +299,7 @@ export default function DashboardPage() {
               </form>
             </div>
           ) : customProducts.length === 0 ? (
-            <div className="mt-8 rounded-3xl border border-forest-800/8 bg-white p-10 text-center shadow-soft">
+            <div className="mt-8 rounded-3xl border border-forest-800/10 bg-white p-10 text-center shadow-soft">
               <PackagePlus className="mx-auto h-12 w-12 text-forest-500" />
               <p className="mt-4 text-base font-semibold text-forest-900">{t('dashboard.noListings')}</p>
               <button type="button" onClick={openCreate} className="btn-primary mt-6">
@@ -309,7 +309,7 @@ export default function DashboardPage() {
           ) : (
             <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {customProducts.map((product) => (
-                <div key={product.id} className="overflow-hidden rounded-3xl border border-forest-800/8 bg-white shadow-soft">
+                <div key={product.id} className="overflow-hidden rounded-3xl border border-forest-800/10 bg-white shadow-soft">
                   <img
                     src={product.image}
                     alt={product.name[language] || product.name.en}
@@ -322,13 +322,13 @@ export default function DashboardPage() {
                     <h3 className="mt-1 font-display text-lg font-bold text-forest-900">
                       {product.name[language] || product.name.en}
                     </h3>
-                    <p className="mt-2 text-sm font-extrabold text-forest-800">
+                    <p className="price-figure mt-2 font-sans text-sm font-bold text-forest-800">
                       {formatPrice(product.price, product.currency || 'INR')} / MT
                     </p>
                     <p className="mt-1 text-xs text-muted">
                       {product.location[language] || product.location.en} · {product.quantity} MT
                     </p>
-                    <div className="mt-4 flex flex-wrap gap-2 border-t border-forest-800/8 pt-4">
+                    <div className="mt-4 flex flex-wrap gap-2 border-t border-forest-800/10 pt-4">
                       <Link to={`/products/${product.id}`} className="btn-ghost text-xs">
                         {t('common.viewDetails')}
                       </Link>
@@ -345,7 +345,7 @@ export default function DashboardPage() {
             </div>
           )
         ) : enquiries.length === 0 ? (
-          <div className="mt-8 rounded-3xl border border-forest-800/8 bg-white p-10 text-center shadow-soft">
+          <div className="mt-8 rounded-3xl border border-forest-800/10 bg-white p-10 text-center shadow-soft">
             <Inbox className="mx-auto h-12 w-12 text-forest-500" />
             <p className="mt-4 text-base font-semibold text-forest-900">{t('dashboard.noEnquiries')}</p>
             <Link to="/products" className="btn-primary mt-6">
@@ -355,7 +355,7 @@ export default function DashboardPage() {
         ) : (
           <div className="mt-8 space-y-4">
             {enquiries.map((q) => (
-              <div key={q.id} className="rounded-3xl border border-forest-800/8 bg-white p-6 shadow-soft">
+              <div key={q.id} className="rounded-3xl border border-forest-800/10 bg-white p-6 shadow-soft">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="text-[11px] font-bold uppercase tracking-wider text-forest-500">
@@ -379,4 +379,7 @@ export default function DashboardPage() {
             ))}
           </div>
         )}
-      </Container
+      </Container>
+    </>
+  )
+}

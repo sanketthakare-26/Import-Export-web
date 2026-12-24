@@ -28,12 +28,12 @@ export default function TrustStats() {
               <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-forest-50 text-forest-700">
                 <Icon className="h-6 w-6" strokeWidth={1.9} />
               </span>
-              <p className="mt-4 font-display text-3xl font-extrabold text-forest-900 sm:text-4xl">{value}</p>
+              <p className="mt-4 font-display text-3xl font-semibold text-forest-900 sm:text-4xl">{value}</p>
               <p className="mt-1.5 text-xs font-semibold text-muted sm:text-sm">{label}</p>
             </div>
           ))}
         </div>
-        <p className="mt-7 text-center text-[11px] text-muted/80">{t('stats.footnote')}</p>
+        <p className="mt-7 text-center text-xs text-muted">{t('stats.footnote')}</p>
       </div>
     </Section>
   )

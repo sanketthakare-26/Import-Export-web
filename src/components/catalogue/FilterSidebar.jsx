@@ -20,8 +20,8 @@ export default function FilterSidebar({
     }`
 
   return (
-    <div className={`rounded-3xl border border-forest-800/8 bg-white p-6 shadow-soft ${className}`}>
-      <div className="flex items-center justify-between border-b border-forest-800/8 pb-4">
+    <div className={`rounded-3xl border border-forest-800/10 bg-white p-6 shadow-soft ${className}`}>
+      <div className="flex items-center justify-between border-b border-forest-800/10 pb-4">
         <h2 className="flex items-center gap-2 font-display text-base font-bold text-forest-900">
           <SlidersHorizontal className="h-4 w-4 text-forest-500" /> {t('catalogue.filters')}
         </h2>
@@ -64,7 +64,7 @@ export default function FilterSidebar({
         </div>
       </div>
 
-      <div className="mt-6 border-t border-forest-800/8 pt-5">
+      <div className="mt-6 border-t border-forest-800/10 pt-5">
         <label htmlFor="filter-location" className="text-xs font-bold uppercase tracking-[0.12em] text-forest-800">
           {t('catalogue.location')}
         </label>
@@ -83,7 +83,7 @@ export default function FilterSidebar({
         </select>
       </div>
 
-      <div className="mt-6 border-t border-forest-800/8 pt-5">
+      <div className="mt-6 border-t border-forest-800/10 pt-5">
         <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-forest-800">{t('catalogue.priceRange')}</h3>
         <div className="mt-3 grid grid-cols-2 gap-2.5">
           <input
@@ -108,7 +108,7 @@ export default function FilterSidebar({
         <p className="mt-2 text-[11px] text-muted/80">{t('catalogue.priceUnitNote')}</p>
       </div>
 
-      <div className="mt-6 border-t border-forest-800/8 pt-5">
+      <div className="mt-6 border-t border-forest-800/10 pt-5">
         <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-forest-800">{t('catalogue.availability')}</h3>
         <div className="mt-3 space-y-0.5">
           {[

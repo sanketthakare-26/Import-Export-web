@@ -12,10 +12,10 @@ export default function CategoriesPage() {
     <>
       <section className="bg-forest-900 py-12 text-white sm:py-16">
         <Container>
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-gold-300">
+          <span className="eyebrow eyebrow-light">
             {t('categoriesPage.eyebrow')}
           </span>
-          <h1 className="mt-4 font-display text-3xl font-extrabold sm:text-4xl lg:text-5xl">
+          <h1 className="mt-4 font-display text-3xl font-semibold sm:text-4xl lg:text-5xl">
             {t('categoriesPage.title')}
           </h1>
           <p className="mt-3 max-w-2xl text-sm text-white/75 sm:text-base">{t('categoriesPage.subtitle')}</p>
@@ -30,13 +30,13 @@ export default function CategoriesPage() {
               <Link
                 key={cat.id}
                 to={`/products?category=${cat.id}`}
-                className="group overflow-hidden rounded-3xl border border-forest-800/8 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover"
+                className="group overflow-hidden rounded-3xl border border-forest-800/10 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover"
               >
                 <div className="aspect-[16/9] overflow-hidden bg-forest-50">
                   <img
                     src={cat.image}
                     alt={cat.name[language]}
-                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </div>

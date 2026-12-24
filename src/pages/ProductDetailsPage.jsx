@@ -44,7 +44,7 @@ export default function ProductDetailsPage() {
 
   return (
     <>
-      <div className="border-b border-forest-800/8 bg-white/70">
+      <div className="border-b border-forest-800/10 bg-white/70">
         <Container className="flex items-center justify-between py-4 text-sm">
           <Link to="/products" className="inline-flex items-center gap-1.5 font-semibold text-forest-700 hover:text-forest-950">
             <ArrowLeft className="h-4 w-4" /> {t('product.backToCatalogue')}
@@ -56,7 +56,7 @@ export default function ProductDetailsPage() {
       <Container className="py-10 sm:py-14">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-3xl border border-forest-800/8 bg-white shadow-card">
+            <div className="overflow-hidden rounded-3xl border border-forest-800/10 bg-white shadow-card">
               <div className="aspect-[4/3] overflow-hidden bg-forest-50">
                 <img
                   key={gallery[activeImage].src}
@@ -92,7 +92,7 @@ export default function ProductDetailsPage() {
             <span className="badge bg-forest-50 text-forest-700">
               {category ? category.name[language] : product.category}
             </span>
-            <h1 className="mt-4 font-display text-3xl font-extrabold leading-tight text-forest-900 sm:text-4xl">
+            <h1 className="mt-4 font-display text-3xl font-semibold leading-tight text-forest-900 sm:text-4xl">
               {product.name[language] || product.name.en}
             </h1>
 
@@ -113,7 +113,7 @@ export default function ProductDetailsPage() {
             <div className="mt-6 rounded-3xl border border-forest-800/10 bg-white p-6 shadow-soft">
               <p className="text-xs font-semibold uppercase tracking-wider text-muted">{t('product.price')}</p>
               <div className="mt-1 flex items-baseline gap-2">
-                <span className="font-display text-3xl font-extrabold text-forest-900">
+                <span className="price-figure font-sans text-3xl font-bold text-forest-900">
                   {formatPrice(product.price, product.currency || 'INR')}
                 </span>
                 <span className="text-sm text-muted">/ {product.unit || 'MT'}</span>
@@ -144,7 +144,7 @@ export default function ProductDetailsPage() {
               <h2 className="font-display text-lg font-bold text-forest-900">{t('product.specifications')}</h2>
               <dl className="mt-4 grid gap-3 sm:grid-cols-2">
                 {specs.map(({ icon: Icon, label, value }) => (
-                  <div key={label} className="flex items-start gap-3 rounded-2xl border border-forest-800/8 bg-white p-4">
+                  <div key={label} className="flex items-start gap-3 rounded-2xl border border-forest-800/10 bg-white p-4">
                     <Icon className="mt-0.5 h-4 w-4 shrink-0 text-forest-500" />
                     <div>
                       <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted">{label}</dt>
@@ -153,7 +153,7 @@ export default function ProductDetailsPage() {
                   </div>
                 ))}
                 {product.hsCode && (
-                  <div className="flex items-start gap-3 rounded-2xl border border-forest-800/8 bg-white p-4">
+                  <div className="flex items-start gap-3 rounded-2xl border border-forest-800/10 bg-white p-4">
                     <Tag className="mt-0.5 h-4 w-4 shrink-0 text-forest-500" />
                     <div>
                       <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted">{t('product.hsCode')}</dt>
@@ -162,7 +162,7 @@ export default function ProductDetailsPage() {
                   </div>
                 )}
                 {product.moisture && (
-                  <div className="flex items-start gap-3 rounded-2xl border border-forest-800/8 bg-white p-4">
+                  <div className="flex items-start gap-3 rounded-2xl border border-forest-800/10 bg-white p-4">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-forest-500" />
                     <div>
                       <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted">{t('product.moisture')}</dt>
@@ -200,7 +200,7 @@ export default function ProductDetailsPage() {
           <div className="mt-20">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <h2 className="font-display text-2xl font-extrabold text-forest-900 sm:text-3xl">
+                <h2 className="font-display text-2xl font-semibold text-forest-900 sm:text-3xl">
                   {t('product.relatedTitle')}
                 </h2>
                 <p className="mt-1.5 text-sm text-muted">{t('product.relatedSubtitle')}</p>

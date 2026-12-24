@@ -20,12 +20,12 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <Link to="/" className="inline-flex items-center gap-2.5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-forest-800 text-gold-300">
-                <Sprout className="h-5 w-5" strokeWidth={2.2} />
+              <span className="flex h-10 w-10 items-center justify-center rounded-md border border-white/15 bg-forest-800 text-gold-300">
+                <Sprout className="h-5 w-5" strokeWidth={2} />
               </span>
-              <span className="font-display text-lg font-extrabold text-white">{t('common.appName')}</span>
+              <span className="font-display text-xl font-semibold text-white">{t('common.appName')}</span>
             </Link>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/65">{t('footer.description')}</p>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/90">{t('footer.description')}</p>
             <div className="mt-6">
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-gold-300">{t('footer.socialTitle')}</p>
               <div className="mt-3 flex items-center gap-2">
@@ -34,19 +34,19 @@ export default function Footer() {
                     key={label}
                     title={`${label} — ${t('footer.socialNote')}`}
                     aria-label={`${label} — ${t('footer.socialNote')}`}
-                    className="flex h-9 w-9 cursor-not-allowed items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/60"
+                    className="flex h-9 w-9 cursor-not-allowed items-center justify-center rounded-md border border-white/15 bg-white/5 text-white/60"
                   >
                     <Icon className="h-4 w-4" />
                   </span>
                 ))}
               </div>
-              <p className="mt-2 text-[11px] text-white/45">{t('footer.socialNote')}</p>
+              <p className="mt-2 text-xs text-white/80">{t('footer.socialNote')}</p>
             </div>
           </div>
 
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-[0.14em] text-white">{t('footer.contactTitle')}</h3>
-            <ul className="mt-5 space-y-3.5 text-sm text-white/70">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/90">{t('footer.contactTitle')}</h3>
+            <ul className="mt-5 space-y-3.5 text-sm text-white/90">
               <li className="flex gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-300" />
                 <span>{t('footer.address')}</span>
@@ -71,8 +71,8 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-[0.14em] text-white">{t('footer.linksTitle')}</h3>
-            <ul className="mt-5 space-y-3 text-sm text-white/70">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/90">{t('footer.linksTitle')}</h3>
+            <ul className="mt-5 space-y-3 text-sm text-white/90">
               <li>
                 <Link to="/" className="hover:text-gold-300">
                   {t('nav.home')}
@@ -107,8 +107,8 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-[0.14em] text-white">{t('footer.categoriesTitle')}</h3>
-            <ul className="mt-5 space-y-3 text-sm text-white/70">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/90">{t('footer.categoriesTitle')}</h3>
+            <ul className="mt-5 space-y-3 text-sm text-white/90">
               {categories.map((cat) => (
                 <li key={cat.id}>
                   <Link to={`/products?category=${cat.id}`} className="hover:text-gold-300">
@@ -122,7 +122,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-page flex flex-col items-start justify-between gap-2 py-5 text-xs text-white/50 sm:flex-row sm:items-center">
+        <div className="container-page flex flex-col items-start justify-between gap-2 py-5 text-xs text-white/80 sm:flex-row sm:items-center">
           <p>
             © {year} {t('common.appName')}. {t('common.allRightsReserved')} {t('footer.legal')}
           </p>

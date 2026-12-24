@@ -8,14 +8,18 @@
   }
 
   body {
-    font-family: Inter, 'Noto Sans Devanagari', system-ui, sans-serif;
+    font-family: 'DM Sans', 'Noto Sans Devanagari', 'Segoe UI', system-ui, sans-serif;
+    font-feature-settings: 'ss01' on, 'cv11' on;
+    text-rendering: optimizeLegibility;
     background-color: #FAFAF5;
     color: #15271e;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
-    letter-spacing: -0.02em;
+    font-family: Fraunces, 'Tiro Devanagari Hindi', 'Noto Sans Devanagari', Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.16;
   }
 
   ::selection {
@@ -25,7 +29,7 @@
 
   :focus-visible {
     outline: 2px solid #E5B54A;
-    outline-offset: 3px;
+    outline-offset: 2px;
   }
 }
 
@@ -34,36 +38,59 @@
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
   }
 
+  /* Editorial section label — short gold rule + tracked small caps */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.2em] text-forest-700;
+  }
+
+  .eyebrow::before {
+    content: '';
+    @apply h-px w-6 shrink-0 bg-gold-400;
+  }
+
+  .eyebrow-light {
+    @apply text-gold-300;
+  }
+
+  .eyebrow-light::before {
+    @apply bg-gold-300;
+  }
+
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-md font-semibold tracking-[0.01em] transition-colors duration-200 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-primary {
-    @apply btn bg-forest-800 px-6 py-3 text-sm text-white shadow-soft hover:bg-forest-700 hover:shadow-card;
+    @apply btn border border-forest-900 bg-forest-800 px-6 py-3 text-sm text-white hover:bg-forest-900;
   }
 
   .btn-gold {
-    @apply btn bg-gold-300 px-6 py-3 text-sm font-bold text-forest-950 shadow-soft hover:bg-gold-400 hover:shadow-card;
+    @apply btn border border-gold-400 bg-gold-300 px-6 py-3 text-sm font-bold text-forest-950 hover:bg-gold-400;
   }
 
   .btn-outline {
-    @apply btn border border-forest-800/25 bg-white/80 px-6 py-3 text-sm text-forest-800 hover:border-forest-800 hover:bg-white;
+    @apply btn border border-forest-900/25 bg-transparent px-6 py-3 text-sm text-forest-900 hover:border-forest-900 hover:bg-forest-900 hover:text-white;
   }
 
   .btn-ghost {
-    @apply btn px-4 py-2 text-sm text-forest-800 hover:bg-forest-50;
+    @apply btn px-3 py-2 text-sm text-forest-800 hover:bg-forest-50;
   }
 
   .input-field {
-    @apply w-full rounded-xl border border-forest-800/15 bg-white px-4 py-3 text-sm text-ink placeholder:text-muted/70 transition focus:border-forest-400 focus:outline-none focus:ring-4 focus:ring-forest-100;
+    @apply w-full rounded-lg border border-forest-900/15 bg-white px-4 py-3 text-sm text-ink placeholder:text-muted/70 transition focus:border-forest-700 focus:outline-none focus:ring-2 focus:ring-forest-800/10;
   }
 
   .badge {
-    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold;
+    @apply inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em];
   }
 
   .card-surface {
-    @apply rounded-3xl border border-forest-800/8 bg-white shadow-card;
+    @apply rounded-2xl border border-forest-900/10 bg-white;
+  }
+
+  .price-figure {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
   }
 
   .section-pad {
@@ -80,7 +107,7 @@
   background: #f1f3ed;
 }
 ::-webkit-scrollbar-thumb {
-  background: #a8d2b8;
+  background: #b9d4c2;
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {

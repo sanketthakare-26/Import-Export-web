@@ -23,10 +23,10 @@ export default function LanguageSelector({ dark = false }) {
         onClick={() => setOpen((v) => !v)}
         aria-label={t('nav.language')}
         aria-expanded={open}
-        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold transition ${
+        className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-2 text-xs font-bold uppercase tracking-[0.08em] transition ${
           dark
-            ? 'border border-white/20 bg-white/10 text-white hover:bg-white/20'
-            : 'border border-forest-800/15 bg-white/80 text-forest-800 hover:border-forest-400'
+            ? 'border border-white/20 text-white hover:bg-white/10'
+            : 'border border-forest-900/15 text-forest-900 hover:border-forest-900'
         }`}
       >
         <Globe2 className="h-4 w-4" />
@@ -34,7 +34,7 @@ export default function LanguageSelector({ dark = false }) {
         <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
-        <div className="absolute right-0 z-50 mt-2 w-40 overflow-hidden rounded-2xl border border-forest-800/10 bg-white py-1.5 shadow-card-hover">
+        <div className="absolute right-0 z-50 mt-2 w-40 overflow-hidden rounded-lg border border-forest-900/15 bg-white py-1.5 shadow-card">
           {languages.map((l) => (
             <button
               key={l.code}

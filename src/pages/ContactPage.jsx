@@ -42,10 +42,10 @@ export default function ContactPage() {
     <>
       <section className="bg-forest-900 py-12 text-white sm:py-16">
         <Container>
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-gold-300">
+          <span className="eyebrow eyebrow-light">
             {t('contact.eyebrow')}
           </span>
-          <h1 className="mt-4 font-display text-3xl font-extrabold sm:text-4xl lg:text-5xl">{t('contact.title')}</h1>
+          <h1 className="mt-4 font-display text-3xl font-semibold sm:text-4xl lg:text-5xl">{t('contact.title')}</h1>
           <p className="mt-3 max-w-2xl text-sm text-white/75 sm:text-base">{t('contact.subtitle')}</p>
         </Container>
       </section>
@@ -53,7 +53,7 @@ export default function ContactPage() {
       <Container className="py-12 sm:py-16">
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <div className="rounded-3xl border border-forest-800/8 bg-white p-7 shadow-card sm:p-9">
+            <div className="rounded-3xl border border-forest-800/10 bg-white p-7 shadow-card sm:p-9">
               <h2 className="font-display text-xl font-bold text-forest-900">{t('contact.formTitle')}</h2>
               {sent ? (
                 <div className="mt-8 rounded-2xl border border-forest-200 bg-forest-50 p-7 text-center">

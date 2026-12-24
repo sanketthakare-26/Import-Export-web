@@ -36,10 +36,10 @@ export default function CategoryGrid() {
               <img
                 src={cat.image}
                 alt=""
-                loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover opacity-35 transition-all duration-700 group-hover:scale-105 group-hover:opacity-45"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover opacity-75 transition-all duration-700 group-hover:scale-105 group-hover:opacity-90"
               />
-              <div className="absolute inset-0 bg-gradient-to-br from-forest-950/85 via-forest-900/70 to-forest-800/40" />
+              <div className="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-forest-900/45 to-forest-900/15" />
 
               <div className="relative flex items-start justify-between">
                 <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 text-gold-300 backdrop-blur-sm">
@@ -52,7 +52,7 @@ export default function CategoryGrid() {
 
               <div className="relative mt-8">
                 <h3 className="font-display text-xl font-bold">{cat.name[language]}</h3>
-                <p className="mt-1.5 text-xs text-white/75">{cat.short[language]}</p>
+                <p className="mt-1.5 text-xs font-medium text-white/95">{cat.short[language]}</p>
                 <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-gold-300">
                   {t('categories.explore')} <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>

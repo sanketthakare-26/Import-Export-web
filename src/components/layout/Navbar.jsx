@@ -45,7 +45,7 @@ export default function Navbar() {
       <button
         type="button"
         onClick={() => setAccountOpen((v) => !v)}
-        className="inline-flex items-center gap-2 rounded-full border border-forest-800/15 bg-white px-3.5 py-2 text-sm font-semibold text-forest-800 transition hover:border-forest-400"
+        className="inline-flex items-center gap-2 rounded-md border border-forest-900/15 bg-white px-3 py-1.5 text-sm font-semibold text-forest-900 transition hover:border-forest-900"
       >
         <span className="flex h-7 w-7 items-center justify-center rounded-full bg-forest-800 text-xs font-bold text-white">
           {(user?.name || 'U').charAt(0).toUpperCase()}
@@ -54,8 +54,8 @@ export default function Navbar() {
         <ChevronDown className={`h-3.5 w-3.5 transition-transform ${accountOpen ? 'rotate-180' : ''}`} />
       </button>
       {accountOpen && (
-        <div className="absolute right-0 z-50 mt-2 w-56 overflow-hidden rounded-2xl border border-forest-800/10 bg-white py-2 shadow-card-hover">
-          <div className="border-b border-forest-800/8 px-4 py-2.5">
+        <div className="absolute right-0 z-50 mt-2 w-56 overflow-hidden rounded-lg border border-forest-900/15 bg-white py-2 shadow-card">
+          <div className="border-b border-forest-800/10 px-4 py-2.5">
             <p className="truncate text-sm font-bold text-forest-900">{user?.name}</p>
             <p className="truncate text-xs text-muted">{user?.email}</p>
             <span className="mt-1.5 inline-block rounded-full bg-forest-50 px-2 py-0.5 text-[11px] font-semibold text-forest-700">
@@ -88,14 +88,14 @@ export default function Navbar() {
     >
       <div className="container-page flex h-[74px] items-center justify-between gap-4">
         <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label={t('common.appName')}>
-          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-forest-800 text-gold-300 shadow-soft">
-            <Sprout className="h-5 w-5" strokeWidth={2.2} />
+          <span className="flex h-10 w-10 items-center justify-center rounded-md border border-forest-900 bg-forest-800 text-gold-300">
+            <Sprout className="h-5 w-5" strokeWidth={2} />
           </span>
           <span className="leading-tight">
-            <span className="block font-display text-base font-extrabold text-forest-900 sm:text-lg">
+            <span className="block font-display text-lg font-semibold text-forest-900 sm:text-xl">
               {t('common.appName')}
             </span>
-            <span className="hidden text-[10px] font-semibold uppercase tracking-[0.16em] text-forest-500 sm:block">
+            <span className="hidden text-[9px] font-bold uppercase tracking-[0.2em] text-forest-600 sm:block">
               {t('common.tagline')}
             </span>
           </span>
@@ -108,8 +108,10 @@ export default function Navbar() {
               to={link.to}
               end={link.end}
               className={({ isActive }) =>
-                `rounded-full px-3.5 py-2 text-sm font-semibold transition ${
-                  isActive ? 'bg-forest-800 text-white' : 'text-forest-900/85 hover:bg-forest-50 hover:text-forest-800'
+                `relative px-3.5 py-2 text-sm font-medium transition ${
+                  isActive ? 'text-forest-900' : 'text-forest-900/75 hover:text-forest-900'
+                } after:absolute after:inset-x-3.5 after:bottom-0 after:h-0.5 after:bg-gold-400 after:transition-opacity ${
+                  isActive ? 'after:opacity-100' : 'after:opacity-0'
                 }`
               }
             >
@@ -140,7 +142,7 @@ export default function Navbar() {
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? t('nav.closeMenu') : t('nav.menu')}
-            className="rounded-full border border-forest-800/15 bg-white p-2.5 text-forest-800"
+            className="rounded-md border border-forest-900/15 bg-white p-2.5 text-forest-900"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
