@@ -12,26 +12,26 @@ export default function LoginPage() {
   const [params] = useSearchParams()
   const redirect = params.get('redirect') || '/dashboard'
 
-  const [form, setForm] = useState({ email: '', password: '' })
+  const [phone, setPhone] = useState('')
   const [errors, setErrors] = useState({})
 
-  const setField = (key, value) => {
-    setForm((prev) => ({ ...prev, [key]: value }))
-    setErrors((prev) => ({ ...prev, [key]: undefined, form: undefined }))
+  const handlePhoneChange = (value) => {
+    const digitsOnly = value.replace(/\D/g, '').slice(0, 10)
+    setPhone(digitsOnly)
+    setErrors({})
   }
 
   const handleSubmit = (e) => {
     e.preventDefault()
     const next = {}
-    if (!form.email.trim()) next.email = t('auth.validation.emailRequired')
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) next.email = t('auth.validation.emailInvalid')
-    if (!form.password) next.password = t('auth.validation.passwordRequired')
+    if (!phone.trim()) next.phone = t('auth.validation.phoneRequired')
+    else if (!/^\d{10}$/.test(phone)) next.phone = t('auth.validation.phoneInvalid')
     setErrors(next)
     if (Object.keys(next).length > 0) return
 
-    const result = login(form.email, form.password)
+    const result = login(phone)
     if (!result.ok) {
-      setErrors({ form: t('auth.validation.invalidCredentials') })
+      setErrors({ form: 'No account found with this 10-digit phone number. Please register below.' })
       return
     }
     navigate(redirect, { replace: true })
@@ -46,34 +46,22 @@ export default function LoginPage() {
           </div>
         )}
         <div>
-          <label htmlFor="login-email" className="mb-1.5 block text-xs font-bold text-forest-900">
-            {t('auth.email')} *
+          <label htmlFor="login-phone" className="mb-1.5 block text-xs font-bold text-forest-900">
+            {t('auth.phone')} *
           </label>
           <input
-            id="login-email"
-            type="email"
-            autoComplete="email"
-            value={form.email}
-            onChange={(e) => setField('email', e.target.value)}
-            placeholder={t('auth.emailPlaceholder')}
+            id="login-phone"
+            type="tel"
+            inputMode="numeric"
+            autoComplete="tel"
+            maxLength={10}
+            pattern="\d{10}"
+            value={phone}
+            onChange={(e) => handlePhoneChange(e.target.value)}
+            placeholder={t('auth.phonePlaceholder')}
             className="input-field"
           />
-          {errors.email && <p className="mt-1.5 text-xs text-red-600">{errors.email}</p>}
-        </div>
-        <div>
-          <label htmlFor="login-password" className="mb-1.5 block text-xs font-bold text-forest-900">
-            {t('auth.password')} *
-          </label>
-          <input
-            id="login-password"
-            type="password"
-            autoComplete="current-password"
-            value={form.password}
-            onChange={(e) => setField('password', e.target.value)}
-            placeholder={t('auth.passwordPlaceholder')}
-            className="input-field"
-          />
-          {errors.password && <p className="mt-1.5 text-xs text-red-600">{errors.password}</p>}
+          {errors.phone && <p className="mt-1.5 text-xs text-red-600">{errors.phone}</p>}
         </div>
         <button type="submit" className="btn-primary w-full py-3.5">
           {t('auth.loginButton')} <ArrowRight className="h-4 w-4" />

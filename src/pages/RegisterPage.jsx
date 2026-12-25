@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { ArrowRight, Building2, UserRound } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { useLanguage } from '../i18n/LanguageContext'
 import { useAuth } from '../context/AuthContext'
 import AuthShell from '../components/auth/AuthShell'
@@ -15,9 +15,7 @@ export default function RegisterPage() {
 
   const [form, setForm] = useState({
     name: '',
-    email: '',
-    password: '',
-    confirmPassword: '',
+    phone: '',
     role: initialRole,
     country: '',
     company: '',
@@ -29,23 +27,24 @@ export default function RegisterPage() {
     setErrors((prev) => ({ ...prev, [key]: undefined, form: undefined }))
   }
 
+  const handlePhoneChange = (value) => {
+    const digitsOnly = value.replace(/\D/g, '').slice(0, 10)
+    setField('phone', digitsOnly)
+  }
+
   const handleSubmit = (e) => {
     e.preventDefault()
     const next = {}
     if (!form.name.trim()) next.name = t('auth.validation.nameRequired')
-    if (!form.email.trim()) next.email = t('auth.validation.emailRequired')
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) next.email = t('auth.validation.emailInvalid')
-    if (!form.password) next.password = t('auth.validation.passwordRequired')
-    else if (form.password.length < 6) next.password = t('auth.validation.passwordShort')
-    if (!form.confirmPassword) next.confirmPassword = t('auth.validation.confirmRequired')
-    else if (form.password !== form.confirmPassword) next.confirmPassword = t('auth.validation.passwordMismatch')
+    if (!form.phone.trim()) next.phone = t('auth.validation.phoneRequired')
+    else if (!/^\d{10}$/.test(form.phone)) next.phone = t('auth.validation.phoneInvalid')
     if (!form.country.trim()) next.country = t('auth.validation.countryRequired')
     setErrors(next)
     if (Object.keys(next).length > 0) return
 
     const result = register(form)
     if (!result.ok) {
-      setErrors({ form: t('auth.validation.emailExists') })
+      setErrors({ form: t('auth.validation.phoneExists') })
       return
     }
     navigate(redirect, { replace: true })
@@ -59,30 +58,6 @@ export default function RegisterPage() {
             {errors.form}
           </div>
         )}
-
-        <div>
-          <span className="mb-2 block text-xs font-bold text-forest-900">{t('auth.accountType')} *</span>
-          <div className="grid grid-cols-2 gap-3">
-            {[
-              { value: 'buyer', label: t('auth.buyer'), icon: UserRound },
-              { value: 'exporter', label: t('auth.exporter'), icon: Building2 },
-            ].map(({ value, label, icon: Icon }) => (
-              <button
-                key={value}
-                type="button"
-                onClick={() => setField('role', value)}
-                className={`flex flex-col items-start gap-2 rounded-2xl border-2 p-4 text-left transition ${
-                  form.role === value
-                    ? 'border-forest-800 bg-forest-50 text-forest-900'
-                    : 'border-forest-800/10 bg-white text-muted hover:border-forest-300'
-                }`}
-              >
-                <Icon className="h-5 w-5 text-forest-600" />
-                <span className="text-xs font-bold leading-snug">{label}</span>
-              </button>
-            ))}
-          </div>
-        </div>
 
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
@@ -99,52 +74,22 @@ export default function RegisterPage() {
             {errors.name && <p className="mt-1.5 text-xs text-red-600">{errors.name}</p>}
           </div>
           <div>
-            <label htmlFor="reg-email" className="mb-1.5 block text-xs font-bold text-forest-900">
-              {t('auth.email')} *
+            <label htmlFor="reg-phone" className="mb-1.5 block text-xs font-bold text-forest-900">
+              {t('auth.phone')} *
             </label>
             <input
-              id="reg-email"
-              type="email"
-              autoComplete="email"
-              value={form.email}
-              onChange={(e) => setField('email', e.target.value)}
-              placeholder={t('auth.emailPlaceholder')}
+              id="reg-phone"
+              type="tel"
+              inputMode="numeric"
+              autoComplete="tel"
+              maxLength={10}
+              pattern="\d{10}"
+              value={form.phone}
+              onChange={(e) => handlePhoneChange(e.target.value)}
+              placeholder={t('auth.phonePlaceholder')}
               className="input-field"
             />
-            {errors.email && <p className="mt-1.5 text-xs text-red-600">{errors.email}</p>}
-          </div>
-        </div>
-
-        <div className="grid gap-5 sm:grid-cols-2">
-          <div>
-            <label htmlFor="reg-password" className="mb-1.5 block text-xs font-bold text-forest-900">
-              {t('auth.password')} *
-            </label>
-            <input
-              id="reg-password"
-              type="password"
-              autoComplete="new-password"
-              value={form.password}
-              onChange={(e) => setField('password', e.target.value)}
-              placeholder={t('auth.passwordPlaceholder')}
-              className="input-field"
-            />
-            {errors.password && <p className="mt-1.5 text-xs text-red-600">{errors.password}</p>}
-          </div>
-          <div>
-            <label htmlFor="reg-confirm" className="mb-1.5 block text-xs font-bold text-forest-900">
-              {t('auth.confirmPassword')} *
-            </label>
-            <input
-              id="reg-confirm"
-              type="password"
-              autoComplete="new-password"
-              value={form.confirmPassword}
-              onChange={(e) => setField('confirmPassword', e.target.value)}
-              placeholder={t('auth.confirmPasswordPlaceholder')}
-              className="input-field"
-            />
-            {errors.confirmPassword && <p className="mt-1.5 text-xs text-red-600">{errors.confirmPassword}</p>}
+            {errors.phone && <p className="mt-1.5 text-xs text-red-600">{errors.phone}</p>}
           </div>
         </div>
 

@@ -35,10 +35,13 @@ export function AuthProvider({ children }) {
   }, [user])
 
   const login = useCallback(
-    (email, password) => {
-      const found = users.find(
-        (u) => u.email.toLowerCase() === String(email).trim().toLowerCase() && u.password === password,
-      )
+    (phoneOrEmail, password) => {
+      const cleanedPhone = String(phoneOrEmail || '').replace(/\D/g, '')
+      const cleanedEmail = String(phoneOrEmail || '').trim().toLowerCase()
+      const found = users.find((u) => {
+        if (cleanedPhone.length === 10 && u.phone === cleanedPhone) return true
+        return u.email && u.email.toLowerCase() === cleanedEmail && u.password === password
+      })
       if (!found) return { ok: false, reason: 'invalid' }
       const { password: _pw, ...safeUser } = found
       setUser(safeUser)
@@ -49,22 +52,21 @@ export function AuthProvider({ children }) {
 
   const register = useCallback(
     (data) => {
-      const email = String(data.email).trim().toLowerCase()
-      if (users.some((u) => u.email.toLowerCase() === email)) return { ok: false, reason: 'exists' }
+      const phone = String(data.phone || '').replace(/\D/g, '')
+      if (phone && users.some((u) => (u.phone || '') === phone)) return { ok: false, reason: 'exists' }
       const newUser = {
         id: `u_${Date.now()}`,
         name: String(data.name).trim(),
-        email,
-        password: data.password,
-        role: data.role,
+        phone,
+        email: String(data.email || '').trim().toLowerCase(),
+        role: data.role || 'buyer',
         country: String(data.country).trim(),
         company: String(data.company || '').trim(),
         joined: new Date().toISOString(),
       }
       setUsers((prev) => [...prev, newUser])
-      const { password: _pw, ...safeUser } = newUser
-      setUser(safeUser)
-      return { ok: true, user: safeUser }
+      setUser(newUser)
+      return { ok: true, user: newUser }
     },
     [users],
   )

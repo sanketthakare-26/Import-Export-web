@@ -2,6 +2,7 @@ import { useLanguage } from '../i18n/LanguageContext'
 import { products } from '../data/products'
 import Hero from '../components/home/Hero'
 import TrustStats from '../components/home/TrustStats'
+import ProduceGalleryStrip from '../components/home/ProduceGalleryStrip'
 import FeaturedProducts from '../components/home/FeaturedProducts'
 import CategoryGrid from '../components/home/CategoryGrid'
 import WhyChooseUs from '../components/home/WhyChooseUs'
@@ -18,6 +19,7 @@ export default function HomePage() {
     <>
       <Hero />
       <TrustStats />
+      <ProduceGalleryStrip />
       <FeaturedProducts
         eyebrow={t('featured.eyebrow')}
         title={t('featured.title')}

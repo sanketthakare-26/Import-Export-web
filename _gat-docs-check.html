@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Global Agro Trade — Project Documentation</title>
+<style>
+  @page { size: A4; margin: 10mm 12mm; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #15271e; background: #fff; font-size: 9.8pt; line-height: 1.38; }
+  h1, h2, h3, .serif { font-family: Georgia, 'Times New Roman', serif; letter-spacing: -0.015em; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+
+  /* Cover banner */
+  .banner { background: #174D32; color: #fff; border-radius: 9px; padding: 16px 20px; position: relative; overflow: hidden; }
+  .banner:after { content: ''; position: absolute; right: -30px; top: -30px; width: 170px; height: 170px; border-radius: 50%; background: rgba(229,181,74,0.14); }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 9pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; color: #E5B54A; }
+  .banner h1 { margin: 10px 0 5px; font-size: 23pt; line-height: 1.1; font-weight: 600; }
+  .banner p { margin: 0; color: rgba(255,255,255,0.9); font-size: 10pt; max-width: 520px; }
+  .meta { margin-top: 11px; display: flex; gap: 10px; flex-wrap: wrap; font-size: 8pt; color: rgba(255,255,255,0.85); }
+  .meta span { border: 1px solid rgba(255,255,255,0.25); border-radius: 4px; padding: 3px 9px; }
+
+  h2.sec { font-size: 13.5pt; color: #174D32; margin: 13px 0 6px; padding-bottom: 4px; border-bottom: 2px solid #E5B54A; }
+  h2.sec:first-of-type { margin-top: 12px; }
+  h3 { font-size: 10.5pt; color: #103824; margin: 9px 0 4px; }
+  p { margin: 0 0 6px; }
+  ul, ol { margin: 4px 0 6px; padding-left: 18px; }
+  li { margin: 2px 0; }
+  strong { color: #174D32; }
+
+  .lead { background: #eef6f1; border-left: 4px solid #4C9B63; border-radius: 0 6px 6px 0; padding: 9px 12px; font-size: 9.6pt; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .card { border: 1px solid #d6e9dd; border-radius: 6px; padding: 9px 11px; background: #fff; }
+  .card.gold { border-color: #f0d694; background: #fdf8eb; }
+  .card h3 { margin: 0 0 4px; font-size: 10pt; }
+  .card p, .card ul { font-size: 8.9pt; margin-bottom: 0; }
+  .tag { display: inline-block; background: #E5B54A; color: #0a2417; font-size: 7.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 1px 6px; border-radius: 3px; margin-bottom: 5px; }
+
+  /* Workflow steps */
+  .steps { counter-reset: step; margin: 4px 0 8px; }
+  .step { position: relative; padding: 5px 10px 5px 38px; margin: 0 0 4px; border: 1px solid #d6e9dd; border-radius: 5px; background: #fafcf9; font-size: 8.9pt; }
+  .step:before { counter-increment: step; content: counter(step); position: absolute; left: 8px; top: 6px; width: 20px; height: 20px; border-radius: 50%; background: #174D32; color: #fff; font-weight: 700; font-size: 8.5pt; display: flex; align-items: center; justify-content: center; }
+  .step b { color: #174D32; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 8.7pt; margin: 6px 0 8px; }
+  th { background: #174D32; color: #fff; text-align: left; padding: 5px 8px; font-weight: 600; }
+  td { padding: 4px 8px; border-bottom: 1px solid #d6e9dd; vertical-align: top; }
+  tr:nth-child(even) td { background: #f5f9f5; }
+  td:first-child { font-weight: 700; color: #174D32; width: 26%; }
+  code { font-family: Consolas, 'Courier New', monospace; background: #eef6f1; color: #174D32; padding: 1px 4px; border-radius: 3px; font-size: 8.8pt; }
+
+  .flow-wrap { border: 1px solid #d6e9dd; border-radius: 8px; padding: 10px 12px; background: #fcfdf9; }
+  .flow-title { font-family: Georgia, serif; font-size: 13pt; color: #174D32; margin: 0 0 4px; }
+  .flow-sub { font-size: 9pt; color: #43584c; margin: 0 0 8px; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 8.5pt; margin-top: 8px; color: #43584c; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; border: 1px solid #174D32; background: #fff; }
+  .note { font-size: 8.8pt; color: #43584c; border-top: 1px solid #d6e9dd; padding-top: 8px; margin-top: 10px; }
+  .footer { font-size: 8pt; color: #6b7d72; margin-top: 8px; border-top: 1px solid #e3ebe4; padding-top: 5px; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1 ==================== -->
+<div class="page">
+  <div class="banner">
+    <div class="brand">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E5B54A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>
+      Global Agro Trade
+    </div>
+    <h1>Project Documentation</h1>
+    <p>A simple, clear guide to what this website does, how people use it, how the pages connect, and which technologies build it.</p>
+    <div class="meta">
+      <span>Public Frontend Prototype</span>
+      <span>Agricultural Import &amp; Export</span>
+      <span>English · हिन्दी · मराठी</span>
+      <span>Prices in Indian Rupees (₹)</span>
+    </div>
+  </div>
+
+  <h2 class="sec">1. Project in Simple Words</h2>
+  <div class="lead">
+    <strong>Global Agro Trade</strong> is a public website where Indian farmers and exporters can show their agricultural products, and buyers from around the world can browse those products and send an enquiry. It works like a clean, online trade catalogue — not an online shop.
+  </div>
+  <p style="margin-top:10px">
+    Today, farmers and buyers often struggle to find each other: prices are unclear, product grades are not written properly, and contact happens through many middlemen. This website puts the important details in one place — <strong>product photo, origin in India, available quantity, quality grade, packaging, harvest season, and indicative price in ₹ per metric tonne</strong> — so a buyer can quickly decide whether to send an enquiry.
+  </p>
+
+  <div class="grid2">
+    <div class="card">
+      <span class="tag">What is included</span>
+      <h3>Main parts of the website</h3>
+      <ul>
+        <li><strong>Home page</strong> — introduction, illustrative trust statistics, featured products, categories, "Why choose us", "How it works", and exporter sign-up call-to-action.</li>
+        <li><strong>Product catalogue</strong> — 15 realistic Indian agricultural products with real photos, search, and filters.</li>
+        <li><strong>Product details</strong> — photo gallery, full specification list, exporter information, and enquiry button.</li>
+        <li><strong>Categories, About, Contact</strong> — informative pages for browsing and reaching the team.</li>
+        <li><strong>Login / Register</strong> — buyer and exporter accounts (demo, saved in the browser).</li>
+        <li><strong>Enquiry form &amp; Exporter dashboard</strong> — send enquiries; exporters add, edit, and delete their listings and read enquiries.</li>
+        <li><strong>Three languages</strong> — full English, Hindi, and Marathi interface, remembered after reload.</li>
+      </ul>
+    </div>
+    <div class="card gold">
+      <span class="tag">Important to know</span>
+      <h3>This is a frontend prototype</h3>
+      <ul>
+        <li><strong>No real backend or database yet.</strong> Demo accounts, listings, enquiries, and language choice are stored in the browser's <code>localStorage</code> on your own computer.</li>
+        <li><strong>No cart, checkout, or online payment.</strong> Trade happens through enquiries, just like real B2B agricultural deals.</li>
+        <li><strong>No shipment or order tracking.</strong> Those features are planned for a later stage.</li>
+        <li><strong>Demo data is illustrative.</strong> Statistics, testimonials, sample prices, exporters, and enquiries are examples, not live platform data.</li>
+        <li><strong>Prices in INR (₹)</strong> are indicative sample values using a documented demo conversion of 1 USD ≈ ₹85.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec">2. Design &amp; User Experience</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Look and feel</h3>
+      <ul>
+        <li>Agricultural deep green <strong>#174D32</strong>, fresh green <strong>#4C9B63</strong>, warm off-white <strong>#FAFAF5</strong>, and golden yellow <strong>#E5B54A</strong>.</li>
+        <li>Editorial font pairing: <strong>Fraunces</strong> for headings and <strong>DM Sans</strong> for body text; <strong>Tiro Devanagari Hindi / Noto Sans Devanagari</strong> for Hindi and Marathi.</li>
+        <li>Rounded cards, real product photography, gentle hover effects, and a layout that adapts to mobile, tablet, and desktop.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Built for clarity</h3>
+      <ul>
+        <li>Every page is reachable without logging in; login is asked only when sending an enquiry or managing listings.</li>
+        <li>After login, the visitor is automatically returned to the page they wanted.</li>
+        <li>Filters appear in the URL, so a filtered catalogue can be shared or refreshed.</li>
+        <li>Form validation and messages are translated in all three languages.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer"><span>Global Agro Trade — Project Documentation</span><span>Page 1</span></div>
+</div>
+
+<!-- ==================== PAGE 2 ==================== -->
+<div class="page">
+  <h2 class="sec">3. How the Website Works (Workflow)</h2>
+  <p>The website has two clear user roles: an <strong>Importer (Buyer)</strong> who wants to buy Indian agricultural products, and an <strong>Exporter (Farmer / Supplier)</strong> who wants to sell Indian agricultural products. Both follow simple, step-by-step workflows.</p>
+
+  <h3>A. Importer (Buyer) workflow — buying products</h3>
+  <div class="steps">
+    <div class="step"><b>Register or log in as an Importer</b> — select the <em>International Buyer / Importer</em> role from Login / Register in the top-right menu.</div>
+    <div class="step"><b>Browse the catalogue or categories</b> — open "Explore Products" or pick a category (grains, pulses, spices, fruits, vegetables, oilseeds &amp; fibres).</div>
+    <div class="step"><b>Search &amp; filter products</b> — search by name, or filter by category, Indian origin, ₹ price range, and availability; sort by price or name.</div>
+    <div class="step"><b>Check product details</b> — view photos, origin, quantity, MOQ, grade, packaging, harvest season, HS code, exporter info, and ₹ price per MT.</div>
+    <div class="step"><b>Send an enquiry</b> — enter the required quantity, your target price in ₹, and a message, then submit the form.</div>
+    <div class="step"><b>Get confirmation &amp; wait for reply</b> — the enquiry is saved (<code>gat.enquiries</code>) so the exporter can review it and contact you offline.</div>
+  </div>
+
+  <h3>B. Exporter (Farmer / Supplier) workflow — selling products</h3>
+  <div class="steps">
+    <div class="step"><b>Register or log in as an Exporter</b> — select the <em>Farmer / Exporter</em> role from Login / Register.</div>
+    <div class="step"><b>Open the Exporter Dashboard</b> — go to your personal workspace to manage products and see enquiries.</div>
+    <div class="step"><b>Add, edit, or delete product listings</b> — enter photo, name, category, origin, available quantity, ₹ price, MOQ, grade, and description.</div>
+    <div class="step"><b>Listings go live in the catalogue</b> — importers can immediately search, filter, and view your products in English, Hindi, or Marathi.</div>
+    <div class="step"><b>Review importer enquiries</b> — read the importer's required quantity, target ₹ price, and message in your dashboard.</div>
+    <div class="step"><b>Contact the importer offline</b> — continue negotiation, payment, and shipping directly (not handled inside this demo website).</div>
+  </div>
+
+  <h3>C. Language &amp; data flow</h3>
+  <div class="grid2">
+    <div class="card">
+      <span class="tag">Language</span>
+      <h3>Switch anytime</h3>
+      <p>Choose <strong>English, हिन्दी, or मराठी</strong> from the language menu in the navigation bar. All headings, buttons, labels, product text, category names, and validation messages change immediately. The choice is saved in <code>gat.language</code>, so it stays after closing or refreshing the browser.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Demo storage</span>
+      <h3>Saved in your browser</h3>
+      <p>Because there is no server yet, demo data lives in browser <code>localStorage</code>: <code>gat.users</code> and <code>gat.session</code> (accounts &amp; login), <code>gat.customProducts</code> (exporter listings), <code>gat.enquiries</code> (buyer enquiries), and <code>gat.language</code>. A future backend will replace this.</p>
+    </div>
+  </div>
+
+  <h2 class="sec">4. What Happens Behind the Screen (Simple Architecture)</h2>
+  <table>
+    <tr><th>Layer</th><th>What it does in plain language</th></tr>
+    <tr><td>Pages</td><td>Each web address (Home, Products, Product Details, Categories, About, Contact, Login, Register, Enquiry, Dashboard) is a separate screen shown by React Router.</td></tr>
+    <tr><td>Reusable components</td><td>Common building blocks such as the navigation bar, footer, product card, section heading, filter panel, and language selector are written once and used on many pages.</td></tr>
+    <tr><td>Contexts</td><td>Three shared "memory" helpers: <strong>LanguageContext</strong> (current language + translations), <strong>AuthContext</strong> (who is logged in), and <strong>DataContext</strong> (built-in + custom products and enquiries).</td></tr>
+    <tr><td>Data files</td><td>Static sample content: 15 products and 6 categories with English/Hindi/Marathi text, translation dictionaries, and local image files in <code>public/images/</code>.</td></tr>
+    <tr><td>Browser storage</td><td>Remembers demo accounts, added products, submitted enquiries, and selected language between visits.</td></tr>
+  </table>
+
+  <div class="footer"><span>Global Agro Trade — Project Documentation</span><span>Page 2</span></div>
+</div>
+
+<!-- ==================== PAGE 3 ==================== -->
+<div class="page">
+  <h2 class="sec">5. Flowchart of the Website</h2>
+  <div class="flow-wrap">
+    <p class="flow-title">Importer vs. Exporter Flowchart</p>
+    <p class="flow-sub">A visitor opens the website and follows either the <strong>Importer (Buyer)</strong> path to find and enquire about products, or the <strong>Exporter (Farmer / Supplier)</strong> path to list products and handle enquiries.</p>
+
+    <svg viewBox="0 0 800 760" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#174D32" />
+        </marker>
+        <marker id="arrowDash" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#4C9B63" />
+        </marker>
+      </defs>
+
+      <!-- Connectors -->
+      <g fill="none" stroke="#174D32" stroke-width="2" marker-end="url(#arrow)">
+        <path d="M 400 60 L 400 78" />
+        <!-- Role split -->
+        <path d="M 295 132 L 205 132 L 205 188" />
+        <path d="M 505 132 L 595 132 L 595 188" />
+        <!-- Buyer column -->
+        <path d="M 205 276 L 205 298" />
+        <path d="M 205 346 L 205 368" />
+        <path d="M 205 424 L 205 446" />
+        <path d="M 205 502 L 205 524" />
+        <path d="M 205 580 L 205 602" />
+        <!-- Exporter column -->
+        <path d="M 595 276 L 595 298" />
+        <path d="M 595 346 L 595 368" />
+        <path d="M 595 424 L 595 446" />
+        <path d="M 595 502 L 595 524" />
+        <path d="M 595 580 L 595 602" />
+      </g>
+      <!-- Dashed link: enquiry flows to exporter -->
+      <g fill="none" stroke="#4C9B63" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrowDash)">
+        <path d="M 380 553 L 418 553" />
+      </g>
+      <text x="400" y="545" font-size="9" font-weight="700" fill="#2c6d44" text-anchor="middle">enquiry</text>
+
+      <!-- Role branch labels -->
+      <rect x="142" y="96" width="116" height="22" rx="4" fill="#FAFAF5" stroke="#d6e9dd" />
+      <text x="200" y="111" font-size="10.5" font-weight="700" fill="#174D32" text-anchor="middle">Importer (Buyer)</text>
+      <rect x="542" y="96" width="122" height="22" rx="4" fill="#FAFAF5" stroke="#d6e9dd" />
+      <text x="603" y="111" font-size="10.5" font-weight="700" fill="#174D32" text-anchor="middle">Exporter (Seller)</text>
+
+      <!-- Start + Decision -->
+      <rect x="190" y="14" width="420" height="46" rx="8" fill="#174D32" />
+      <text x="400" y="43" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">Visitor opens the website (Home)</text>
+
+      <polygon points="400,80 505,132 400,184 295,132" fill="#E5B54A" stroke="#b8862a" stroke-width="2" />
+      <text x="400" y="128" font-size="12" font-weight="700" fill="#0a2417" text-anchor="middle">What role is</text>
+      <text x="400" y="144" font-size="12" font-weight="700" fill="#0a2417" text-anchor="middle">the user?</text>
+
+      <!-- Column headers -->
+      <rect x="30" y="190" width="350" height="24" rx="5" fill="#eef6f1" stroke="#4C9B63" />
+      <text x="205" y="206" font-size="10.5" font-weight="700" fill="#174D32" text-anchor="middle">IMPORTER (BUYER) · BUYING STEPS</text>
+      <rect x="420" y="190" width="350" height="24" rx="5" fill="#eef6f1" stroke="#4C9B63" />
+      <text x="595" y="206" font-size="10.5" font-weight="700" fill="#174D32" text-anchor="middle">EXPORTER (FARMER / SUPPLIER) · SELLING STEPS</text>
+
+      <!-- LEFT: Importer (Buyer) steps -->
+      <g>
+        <rect x="30" y="232" width="350" height="44" rx="7" fill="#fdf8eb" stroke="#d9a12f" stroke-width="2" />
+        <text x="205" y="251" font-size="12" font-weight="700" fill="#174D32" text-anchor="middle">Step 1 · Importer Login or Register</text>
+        <text x="205" y="267" font-size="9.8" fill="#43584c" text-anchor="middle">Role: International Buyer / Importer</text>
+
+        <rect x="30" y="300" width="350" height="46" rx="7" fill="#ffffff" stroke="#174D32" stroke-width="2" />
+        <text x="205" y="320" font-size="12" font-weight="700" fill="#103824" text-anchor="middle">Step 2 · Explore Products &amp; Categories</text>
+        <text x="205" y="337" font-size="9.8" fill="#43584c" text-anchor="middle">Home · Browse by categories · Catalogue</text>
+
+        <rect x="30" y="370" width="350" height="54" rx="7" fill="#ffffff" stroke="#174D32" stroke-width="2" />
+        <text x="205" y="391" font-size="12" font-weight="700" fill="#103824" text-anchor="middle">Step 3 · Search &amp; Filters</text>
+        <text x="205" y="408" font-size="9.8" fill="#43584c" text-anchor="middle">Name · category · origin · ₹ price · stock</text>
+        <text x="205" y="421" font-size="9.8" fill="#43584c" text-anchor="middle">Sort by price or name</text>
+
+        <rect x="30" y="448" width="350" height="54" rx="7" fill="#ffffff" stroke="#174D32" stroke-width="2" />
+        <text x="205" y="469" font-size="12" font-weight="700" fill="#103824" text-anchor="middle">Step 4 · Product Details Page</text>
+        <text x="205" y="486" font-size="9.8" fill="#43584c" text-anchor="middle">Photo gallery · grade · MOQ · ₹ price / MT</text>
+        <text x="205" y="499" font-size="9.8" fill="#43584c" text-anchor="middle">Packaging · harvest season · exporter info</text>
+
+        <rect x="30" y="526" width="350" height="54" rx="7" fill="#ffffff" stroke="#174D32" stroke-width="2" />
+        <text x="205" y="547" font-size="12" font-weight="700" fill="#103824" text-anchor="middle">Step 5 · Send Enquiry Form</text>
+        <text x="205" y="564" font-size="9.8" fill="#43584c" text-anchor="middle">Required quantity · target price (₹) · message</text>
+        <text x="205" y="577" font-size="9.8" fill="#43584c" text-anchor="middle">(Login required before submitting)</text>
+
+        <rect x="30" y="604" width="350" height="48" rx="7" fill="#174D32" />
+        <text x="205" y="624" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Step 6 · Enquiry Saved &amp; Wait for Reply</text>
+        <text x="205" y="641" font-size="9.8" fill="#d6e9dd" text-anchor="middle">Stored in gat.enquiries (browser localStorage)</text>
+      </g>
+
+      <!-- RIGHT: Exporter (Farmer / Supplier) steps -->
+      <g>
+        <rect x="420" y="232" width="350" height="44" rx="7" fill="#fdf8eb" stroke="#d9a12f" stroke-width="2" />
+        <text x="595" y="251" font-size="12" font-weight="700" fill="#174D32" text-anchor="middle">Step 1 · Exporter Login or Register</text>
+        <text x="595" y="267" font-size="9.8" fill="#43584c" text-anchor="middle">Role: Farmer / Exporter (Indian supplier)</text>
+
+        <rect x="420" y="300" width="350" height="46" rx="7" fill="#ffffff" stroke="#174D32" stroke-width="2" />
+        <text x="595" y="320" font-size="12" font-weight="700" fill="#103824" text-anchor="middle">Step 2 · Open Exporter Dashboard</text>
+        <text x="595" y="337" font-size="9.8" fill="#43584c" text-anchor="middle">Personal workspace after login</text>
+
+        <rect x="420" y="370" width="350" height="54" rx="7" fill="#ffffff" stroke="#174D32" stroke-width="2" />
+        <text x="595" y="391" font-size="12" font-weight="700" fill="#103824" text-anchor="middle">Step 3 · Add / Edit / Delete Listings</text>
+        <text x="595" y="408" font-size="9.8" fill="#43584c" text-anchor="middle">Photo, origin, quantity, ₹ price, MOQ,</text>
+        <text x="595" y="421" font-size="9.8" fill="#43584c" text-anchor="middle">grade, packaging &amp; description</text>
+
+        <rect x="420" y="448" width="350" height="54" rx="7" fill="#ffffff" stroke="#174D32" stroke-width="2" />
+        <text x="595" y="469" font-size="12" font-weight="700" fill="#103824" text-anchor="middle">Step 4 · Listings Appear in Catalogue</text>
+        <text x="595" y="486" font-size="9.8" fill="#43584c" text-anchor="middle">Shown to importers in EN / हिन्दी / मराठी</text>
+        <text x="595" y="499" font-size="9.8" fill="#43584c" text-anchor="middle">Searchable and filterable on the site</text>
+
+        <rect x="420" y="526" width="350" height="54" rx="7" fill="#ffffff" stroke="#174D32" stroke-width="2" />
+        <text x="595" y="547" font-size="12" font-weight="700" fill="#103824" text-anchor="middle">Step 5 · Review Importer Enquiries</text>
+        <text x="595" y="564" font-size="9.8" fill="#43584c" text-anchor="middle">Read quantity, target ₹ price &amp; message</text>
+        <text x="595" y="577" font-size="9.8" fill="#43584c" text-anchor="middle">submitted by logged-in importers</text>
+
+        <rect x="420" y="604" width="350" height="48" rx="7" fill="#174D32" />
+        <text x="595" y="624" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Step 6 · Contact Importer Offline</text>
+        <text x="595" y="641" font-size="9.8" fill="#d6e9dd" text-anchor="middle">No cart, payment or shipping in this demo</text>
+      </g>
+
+      <!-- Legend -->
+      <line x1="30" y1="674" x2="770" y2="674" stroke="#d6e9dd" stroke-width="1" />
+      <rect x="30" y="686" width="13" height="13" rx="3" fill="#ffffff" stroke="#174D32" />
+      <text x="49" y="696" font-size="9.8" fill="#43584c">Step / page</text>
+      <rect x="150" y="686" width="13" height="13" rx="3" fill="#fdf8eb" stroke="#d9a12f" />
+      <text x="169" y="696" font-size="9.8" fill="#43584c">Role login / registration</text>
+      <polygon points="320,686 330,692.5 320,699 310,692.5" fill="#E5B54A" stroke="#b8862a" />
+      <text x="338" y="696" font-size="9.8" fill="#43584c">Role decision</text>
+      <rect x="450" y="686" width="13" height="13" rx="3" fill="#174D32" />
+      <text x="469" y="696" font-size="9.8" fill="#43584c">Start / final outcome</text>
+      <line x1="610" y1="692" x2="628" y2="692" stroke="#4C9B63" stroke-width="2" stroke-dasharray="4 3" />
+      <text x="634" y="696" font-size="9.8" fill="#43584c">Enquiry flows to exporter</text>
+
+      <!-- Note band -->
+      <rect x="30" y="712" width="740" height="40" rx="6" fill="#fafcf9" stroke="#d6e9dd" />
+      <text x="42" y="728" font-size="9.5" fill="#15271e"><tspan font-weight="700">Before login:</tspan> any visitor can browse Home, Categories, Products and Product Details; EN / हिन्दी / मराठी switching works for everyone.</text>
+      <text x="42" y="743" font-size="9.5" fill="#15271e"><tspan font-weight="700">Two roles:</tspan> Importer = buys Indian agro products (sends enquiries). Exporter = sells Indian agro products (manages listings &amp; replies).</text>
+    </svg>
+  </div>
+
+  <div class="note">
+    <strong>Note on the flowchart:</strong> An <strong>Importer (Buyer)</strong> logs in to search, compare products, and send enquiries. An <strong>Exporter (Farmer / Supplier)</strong> logs in to add/edit/delete product listings, review incoming importer enquiries, and contact the importer offline. Browsing public pages needs no login; language switching works on every page.
+  </div>
+
+  <div class="footer"><span>Global Agro Trade — Project Documentation</span><span>Page 3</span></div>
+</div>
+
+<!-- ==================== PAGE 4 ==================== -->
+<div class="page">
+  <h2 class="sec">6. Technology Stack (in Easy Language)</h2>
+  <p>Each tool below has one clear job. Together they make the website fast, organised, easy to change, and pleasant to use.</p>
+  <table>
+    <tr><th>Technology</th><th>What it is &amp; what it does here (simple words)</th></tr>
+    <tr><td>React 18</td><td>The main building tool for the website. It lets us split the interface into small reusable pieces ("components") like a product card or navigation bar, and update the screen smoothly without reloading the whole page.</td></tr>
+    <tr><td>Vite 6</td><td>The fast helper that runs the website on your computer while developing and packages all files into a tidy final build for publishing.</td></tr>
+    <tr><td>React Router 6</td><td>Manages web addresses and page navigation — for example <code>/products</code> or <code>/products/basmati-rice</code> — so moving between pages feels instant.</td></tr>
+    <tr><td>Tailwind CSS 3</td><td>A style toolkit with ready-made classes for colours, spacing, fonts, borders, and mobile layouts. Custom green/gold/cream colours are defined in <code>tailwind.config.js</code>.</td></tr>
+    <tr><td>Lucide React</td><td>A library of clean, lightweight icons (search, map pin, filter, leaf, arrows, user, etc.) used across the interface.</td></tr>
+    <tr><td>JavaScript (ES Modules)</td><td>The programming language that connects everything: reading filters, checking login, switching language, and saving demo data.</td></tr>
+    <tr><td>HTML5 &amp; CSS3</td><td>The basic building blocks of every web page: HTML gives the structure and text, CSS gives the colours, spacing, and responsive design.</td></tr>
+    <tr><td>Google Fonts</td><td>Fraunces (editorial serif headings), DM Sans (clean body text), and Tiro Devanagari Hindi / Noto Sans Devanagari so Hindi and Marathi render beautifully.</td></tr>
+    <tr><td>Browser localStorage</td><td>A small storage area built into every browser. It remembers demo accounts, login state, added listings, enquiries, and chosen language on your machine until a real backend is added.</td></tr>
+    <tr><td>Local photography</td><td>Real agricultural photographs saved inside <code>public/images/</code> (15 unique product photos + 4 editorial photos), so images always load without depending on external websites.</td></tr>
+  </table>
+
+  <h2 class="sec">7. Project Structure (Short Map)</h2>
+  <table>
+    <tr><th>Folder / File</th><th>What lives there</th></tr>
+    <tr><td><code>src/pages/</code></td><td>The 11 screens of the website (Home, Products, Product Details, Categories, About, Contact, Login, Register, Enquiry, Dashboard, 404).</td></tr>
+    <tr><td><code>src/components/</code></td><td>Reusable UI pieces grouped as <code>layout/</code>, <code>home/</code>, <code>catalogue/</code>, <code>ui/</code>, and <code>auth/</code>.</td></tr>
+    <tr><td><code>src/context/</code></td><td>Shared state helpers for login (<code>AuthContext</code>) and products/enquiries (<code>DataContext</code>).</td></tr>
+    <tr><td><code>src/i18n/</code></td><td>Language provider and the full English / Hindi / Marathi translation dictionary.</td></tr>
+    <tr><td><code>src/data/</code></td><td>15 sample products (prices in ₹), 6 categories, and the <code>formatPrice()</code> helper.</td></tr>
+    <tr><td><code>public/images/</code></td><td>All local product and editorial photographs.</td></tr>
+    <tr><td><code>src/index.css</code>, <code>tailwind.config.js</code></td><td>Design tokens, fonts, and shared button/input/card styles.</td></tr>
+  </table>
+
+  <h2 class="sec">8. How to Run the Project</h2>
+  <div class="grid2">
+    <div class="card">
+      <span class="tag">Local development</span>
+      <p>Open a terminal inside the project folder and run:</p>
+      <p><code>npm install</code><br/><code>npm run dev</code></p>
+      <p>Then open <strong>http://localhost:5173/</strong> in your browser.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Final production build</span>
+      <p>Run <code>npm run build</code> to create the optimised <code>dist/</code> folder.</p>
+      <p>To preview that build locally, run <code>npm run preview</code>.</p>
+    </div>
+  </div>
+
+  <div class="footer"><span>Global Agro Trade — Project Documentation</span><span>Page 4</span></div>
+</div>
+
+</body>
+</html>

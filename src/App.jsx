@@ -13,6 +13,7 @@ import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import EnquiryPage from './pages/EnquiryPage'
 import DashboardPage from './pages/DashboardPage'
+import ImporterOnboardingPage from './pages/ImporterOnboardingPage'
 import NotFoundPage from './pages/NotFoundPage'
 
 export default function App() {
@@ -33,6 +34,7 @@ export default function App() {
                 <Route path="/register" element={<RegisterPage />} />
                 <Route path="/enquiry/:id" element={<EnquiryPage />} />
                 <Route path="/dashboard" element={<DashboardPage />} />
+                <Route path="/importer-onboarding" element={<ImporterOnboardingPage />} />
                 <Route path="*" element={<NotFoundPage />} />
               </Route>
             </Routes>
