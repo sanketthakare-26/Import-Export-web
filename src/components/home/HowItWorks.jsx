@@ -32,7 +32,7 @@ export default function HowItWorks() {
             return (
               <ScrollReveal key={key} delay={index * 110}>
                 <div className="group relative flex flex-col items-center text-center">
-                  <div className="relative z-10 flex h-[72px] w-[72px] items-center justify-center rounded-full border-4 border-[#F3F6F0] bg-forest-800 text-gold-300 shadow-card transition-transform duration-300 group-hover:scale-110">
+                  <div className="relative z-10 flex h-[72px] w-[72px] items-center justify-center rounded-full border-4 border-[#F2F5F8] bg-forest-800 text-gold-300 shadow-card transition-transform duration-300 group-hover:scale-110">
                     <Icon className="h-7 w-7" strokeWidth={1.9} />
                   </div>
                   <span className="mt-4 rounded-full bg-gold-100 px-3 py-1 text-xs font-semibold text-forest-800">

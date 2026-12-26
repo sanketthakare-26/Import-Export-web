@@ -21,7 +21,7 @@ export default function SectionHeading({ eyebrow, title, subtitle, align = 'cent
 }
 
 export function Section({ children, className = '', id, bg = 'default' }) {
-  const bgClass = bg === 'tint' ? 'bg-[#F4F5EE]' : bg === 'dark' ? 'bg-forest-900 text-white' : 'bg-cream'
+  const bgClass = bg === 'tint' ? 'bg-[#F2F5F8]' : bg === 'dark' ? 'bg-forest-900 text-white' : 'bg-cream'
   return (
     <section id={id} className={`section-pad ${bgClass} ${className}`}>
       <Container>{children}</Container>

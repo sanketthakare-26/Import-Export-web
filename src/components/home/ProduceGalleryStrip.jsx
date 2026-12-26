@@ -11,7 +11,7 @@ export default function ProduceGalleryStrip() {
   const marqueeItems = [...products, ...products]
 
   return (
-    <section className="overflow-hidden border-y border-forest-900/10 bg-[#F4F6EF] py-12 sm:py-16">
+    <section className="overflow-hidden border-y border-forest-900/10 bg-[#F2F5F8] py-12 sm:py-16">
       <Container>
         <ScrollReveal>
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -32,8 +32,8 @@ export default function ProduceGalleryStrip() {
       </Container>
 
       <div className="relative mt-8">
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#F4F6EF] to-transparent sm:w-24" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#F4F6EF] to-transparent sm:w-24" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#F2F5F8] to-transparent sm:w-24" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#F2F5F8] to-transparent sm:w-24" />
 
         <div className="animate-marquee gap-5 px-4">
           {marqueeItems.map((product, index) => {

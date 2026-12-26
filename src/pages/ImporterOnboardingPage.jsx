@@ -200,7 +200,7 @@ export default function ImporterOnboardingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#EEF2EB] py-10 sm:py-14">
+    <div className="min-h-screen bg-[#EDF2F7] py-10 sm:py-14">
       <Container className="max-w-3xl">
         {/* Google-Form-style Header Card */}
         <div className="overflow-hidden rounded-2xl border border-forest-900/10 border-t-[10px] border-t-forest-800 bg-white shadow-card">

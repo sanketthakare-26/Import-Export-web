@@ -6,13 +6,13 @@ import { useAuth } from '../../context/AuthContext'
 import Container from '../ui/Container'
 
 const HERO_IMAGES = [
-  { src: '/images/editorial/hero-farm.jpg', label: 'Indian Farmland', tag: 'Direct Origin' },
+  { src: '/images/editorial/editorial-harvest.jpg', label: 'Golden Wheat Harvest', tag: 'Direct Origin' },
   { src: '/images/products/fresh-mangoes.jpg', label: 'Fresh Alphonso Mangoes', tag: 'Fresh Fruits' },
   { src: '/images/products/fresh-onions.jpg', label: 'Farm-Fresh Red Onions', tag: 'Fresh Vegetables' },
   { src: '/images/products/basmati-rice.jpg', label: '1121 Basmati Rice', tag: 'Grains & Rice' },
   { src: '/images/products/pomegranates.jpg', label: 'Bhagwa Pomegranates', tag: 'Fresh Fruits' },
   { src: '/images/products/turmeric.jpg', label: 'Salem Turmeric & Spices', tag: 'Spices' },
-  { src: '/images/products/wheat.jpg', label: 'Sharbati Milling Wheat', tag: 'Grains & Rice' },
+  { src: '/images/editorial/editorial-quality.jpg', label: 'Quality-Graded Commodities', tag: 'Verified Lots' },
   { src: '/images/editorial/editorial-export.jpg', label: 'Global Port Export', tag: 'Worldwide' },
 ]
 

@@ -30,7 +30,7 @@ export default function WhyChooseUs() {
           return (
             <ScrollReveal key={key} delay={index * 85} className="h-full">
               <div
-                className="group relative h-full overflow-hidden rounded-3xl border border-forest-800/10 bg-gradient-to-b from-white to-[#F7F9F4] p-7 shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:border-gold-300/70 hover:shadow-card-hover"
+                className="group relative h-full overflow-hidden rounded-3xl border border-forest-800/10 bg-gradient-to-b from-white to-[#F2F5F8] p-7 shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:border-gold-300/70 hover:shadow-card-hover"
               >
                 <span className="absolute right-5 top-4 font-display text-4xl font-semibold text-forest-50">
                   0{index + 1}
